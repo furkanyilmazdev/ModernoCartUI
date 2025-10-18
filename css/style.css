@@ -1,0 +1,291 @@
+/* --- GENEL AYARLAR --- */
+body {
+    font-family: 'Montserrat', sans-serif; /* Bu fontu kullanmak için Google Fonts'tan eklemek gerekebilir, şimdilik varsayılanı kullanır */
+}
+
+/* --- HEADER AYARLARI --- */
+
+/* Büyük ekranlarda (992px ve üzeri) logonun ortalanması için */
+@media (min-width: 992px) {
+    .navbar-brand {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    /* Sağdaki ikonlar ile soldaki menünün yer kaplaması için */
+    .navbar .collapse {
+        flex-grow: 1;
+    }
+    .navbar .header-icons {
+        flex-grow: 1;
+        justify-content: flex-end;
+    }
+}
+
+/* Mobil görünümde logo ve ikonların düzgün hizalanması için */
+@media (max-width: 991.98px) {
+    .navbar-brand {
+        order: 1; /* Logo */
+    }
+    .header-icons {
+        order: 2; /* İkonlar */
+        margin-left: 0 !important; /* Otomatik gelen boşluğu sıfırla */
+    }
+    .navbar-toggler {
+        order: 3; /* Hamburger Buton */
+    }
+    .navbar-collapse {
+        order: 4; /* Açılan Menü */
+        width: 100%; /* Tam genişlik kapla */
+    }
+}
+/* --- HERO SLIDER AYARLARI --- */
+.carousel-item {
+    /* Slider görsellerinin yüksekliğini belirli bir oranda tutar */
+    height: 70vh; /* Ekran yüksekliğinin %70'i kadar */
+    min-height: 400px;
+}
+
+.carousel-item img {
+    /* Görselin kutuya tam sığmasını ve bozulmamasını sağlar */
+    object-fit: cover;
+    height: 100%;
+    width: 100%;
+}
+
+.carousel-caption {
+    /* Metin kutusunu konumlandırma ve stil verme */
+    bottom: 5rem;
+    background-color: rgba(0, 0, 0, 0.4); /* Siyah, %40 saydamlıkta arka plan */
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+}
+
+/* Mobil cihazlar için metin kutusunu daha kompakt yapalım */
+@media (max-width: 768px) {
+    .carousel-caption {
+        bottom: 2rem;
+        padding: 1rem;
+    }
+
+    .carousel-caption h5 {
+        font-size: 1.5rem; /* Mobil için başlık fontunu küçült */
+    }
+
+    .carousel-caption p {
+        font-size: 0.9rem; /* Mobil için paragraf fontunu küçült */
+    }
+}
+/* --- BANNER KARTLARI --- */
+.banner-card {
+    display: block; /* a etiketinin tam bir blok gibi davranması için */
+    position: relative; /* İçindeki yazıyı konumlandırmak için referans noktası */
+    overflow: hidden; /* Üzerine gelince büyüyecek olan resmin dışarı taşmasını engeller */
+    border-radius: 0.5rem; /* Kenarları yumuşatır */
+    transition: all 0.3s ease-in-out; /* Bütün geçiş efektlerini yavaşlatır */
+}
+
+.banner-card:hover {
+    /* Kartın üzerine gelince hafifçe yukarı kalkmış gibi görünmesini sağlar */
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.banner-card img {
+    transition: transform 0.4s ease; /* Resmin büyüme efektini yavaşlatır */
+}
+
+.banner-card:hover img {
+    /* Resmin üzerine gelince hafifçe büyümesini sağlar */
+    transform: scale(1.05);
+}
+
+.banner-text {
+    position: absolute; /* Kendisini banner-card'a göre konumlandırır */
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 1.5rem;
+    /* Yazının her türlü resimde okunur olması için alttan üste doğru karartma efekti */
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+}
+/* Banner içindeki linklerin de beyaz olması için */
+.banner-card .banner-text span {
+    color: white !important; /* Diğer stilleri ezmesi için !important ekleyebiliriz */
+}
+/* --- ÜRÜN KARTLARI --- */
+.product-card {
+    border: none; /* Kartın etrafındaki çizgiyi kaldır */
+    transition: all 0.3s ease;
+    border-radius: 0.5rem;
+    overflow: hidden; /* Butonun yuvarlak kenarlardan taşmasını engeller */
+}
+
+.product-card:hover {
+    transform: translateY(-5px); /* Üzerine gelince hafifçe yukarı kalksın */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.product-card .product-btn {
+    opacity: 0; /* Butonu normalde gizle */
+    transform: translateY(20px); /* Butonu aşağıda başlat */
+    transition: all 0.3s ease;
+}
+
+.product-card:hover .product-btn {
+    opacity: 1; /* Kartın üzerine gelince butonu görünür yap */
+    transform: translateY(0); /* Butonu yukarı kaydırarak yerine getir */
+}
+
+.product-card .card-footer {
+    /* Butonun aşağıdan gelmesi için footer'ı gizle */
+    padding-top: 0;
+}
+/* --- FOOTER ALANI --- */
+footer {
+    border-top: 1px solid #e9ecef; /* İçerik ile arasına ince bir çizgi ekler */
+}
+
+footer h5 {
+    font-weight: 600; /* Footer başlıklarını biraz daha belirgin yapar */
+}
+
+footer .nav-link {
+    transition: all 0.2s ease;
+}
+
+footer .nav-link:hover {
+    color: #000 !important; /* Footer linklerinin üzerine gelince siyah yapar */
+    padding-left: 5px !important; /* Üzerine gelince hafifçe sağa kayar */
+}
+
+.social-icon i {
+    color: #495057;
+    transition: all 0.3s ease;
+}
+
+.social-icon:hover i {
+    color: #000;
+    transform: scale(1.1);
+}
+/* --- KATEGORİ SAYFASI --- */
+
+/* Filtreleme Kenar Çubuğu */
+.filter-sidebar {
+    background-color: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+}
+
+.breadcrumb-item a {
+    color: #6c757d;
+    text-decoration: none;
+}
+.breadcrumb-item a:hover {
+    color: #000;
+}
+
+
+/* Sayfalama (Pagination) */
+.pagination .page-item.active .page-link {
+    background-color: #212529; /* Siyah arka plan */
+    border-color: #212529;
+}
+
+.pagination .page-link {
+    color: #212529; /* Siyah ikon/yazı rengi */
+}
+.pagination .page-link:hover {
+    background-color: #e9ecef;
+    border-color: #dee2e6;
+}
+/* --- ÜRÜN DETAY SAYFASI --- */
+
+/* Tıklanabilir küçük görseller */
+.product-thumbnail {
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color 0.2s ease;
+}
+
+.product-thumbnail:hover {
+    border-color: #dee2e6; /* Üzerine gelince gri bir çerçeve */
+}
+
+/* Adet seçimi inputundaki okları gizle */
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+  -webkit-appearance: none; 
+  margin: 0; 
+}
+
+/* Tablardaki aktif butonu daha belirgin yap */
+.nav-tabs .nav-link.active {
+    color: #000;
+    font-weight: 600;
+}
+.nav-tabs .nav-link {
+    color: #6c757d;
+}
+/* --- SEPET SAYFASI --- */
+
+/* Mobil görünümde ürün bilgilerini daha okunaklı yap */
+@media (max-width: 767.98px) {
+    .card-body .row > div {
+        margin-bottom: 0.75rem; /* Her bir eleman arasına boşluk koy */
+    }
+}
+/* --- GİRİŞ VE KAYIT SAYFALARI --- */
+.auth-page-wrapper {
+    background-color: #e9ecef; /* Bootstrap'in bg-light rengi */
+}
+/* --- İLETİŞİM SAYFASI --- */
+.contact-info-list i {
+    color: #495057; /* İkonların rengini belirginleştirir */
+    margin-top: 3px;
+}
+/* --- ÇOK KATMANLI DROPDOWN MENÜ --- */
+
+/* Sadece 992px (LG) ve üzeri ekranlarda, yani desktop'ta çalışsın */
+@media (min-width: 992px) {
+    .dropdown-submenu {
+        position: relative; /* Alt menüyü buna göre hizalayacağız */
+    }
+
+    .dropdown-submenu .submenu {
+        display: none; /* Normalde gizli */
+        position: absolute;
+        left: 100%; /* Ana menünün tam sağına hizala */
+        top: -7px; /* Dikey hizalamayı ayarla */
+        margin-left: 0.1rem;
+    }
+
+    /* Ana kategori üzerine gelince alt menüyü (submenu) göster */
+    .dropdown-submenu:hover > .submenu {
+        display: block;
+    }
+}
+
+/* Mobil görünümde (992px altı) alt menülerin daha iyi görünmesi için */
+@media (max-width: 991.98px) {
+    .dropdown-submenu .submenu {
+        /* Bootstrap'in normal mobil menü akışına uymasını sağlar */
+        display: block;
+        position: static !important;
+        border: none;
+        box-shadow: none;
+        width: 100%;
+        padding-left: 1.5rem; /* Alt kategori olduğunu belli etmek için girinti */
+    }
+
+    /* Mobilde yandaki > oklarını gizle */
+    .dropdown-submenu .bi-chevron-right {
+        display: none;
+    }
+
+    /* Ana kategorileri (Mutfak, Banyo) mobilde daha belirgin yap */
+    .dropdown-submenu > .dropdown-item {
+        font-weight: 600;
+    }
+}
